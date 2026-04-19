@@ -1,0 +1,37 @@
+<mat-toolbar class="shell-header">
+  <a class="shell-brand brand" routerLink="/">
+    <img class="brand-logo" src="/img/uvbunny-logo.png" alt="UVbunny logo" />
+    <span class="brand-name">UVbunny</span>
+  </a>
+
+  <nav class="shell-nav">
+    <a
+      mat-button
+      routerLink="/"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Dashboard
+    </a>
+    <a mat-button routerLink="/bunnies" routerLinkActive="is-active">Bunnies</a>
+    <a mat-button routerLink="/configuration" routerLinkActive="is-active">Configuration</a>
+  </nav>
+
+  <div class="session-panel">
+    @if (authStore.isAuthenticated()) {
+      <p class="session-copy">
+        Signed in as <strong>{{ authStore.email() }}</strong>
+      </p>
+      <button mat-stroked-button type="button" class="session-button" (click)="logout()">Log out</button>
+    } @else {
+      <a mat-button class="session-link" routerLink="/login">Log in</a>
+      <a mat-flat-button class="session-link session-link--strong" routerLink="/register">
+        Register
+      </a>
+    }
+  </div>
+</mat-toolbar>
+
+<main class="shell-main">
+  <router-outlet />
+</main>
