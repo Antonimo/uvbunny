@@ -1,0 +1,8 @@
+node_modules
+apps/web/dist
+apps/web/.angular
+apps/functions/lib
+.emulator-data
+.firebase
+package-lock.json
+*.log

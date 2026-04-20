@@ -1,0 +1,124 @@
+.uv-page {
+  display: grid;
+  gap: var(--uv-space-6);
+}
+
+.uv-page-header {
+  display: grid;
+  gap: var(--uv-space-2);
+}
+
+.uv-breadcrumbs {
+  font-size: 0.85rem;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  li + li::before {
+    content: '/';
+    margin-right: 0.4rem;
+    color: var(--uv-color-muted);
+  }
+
+  a {
+    color: var(--uv-color-muted);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--uv-color-accent-strong, #1463ff);
+    text-decoration: underline;
+  }
+
+  [aria-current='page'] {
+    color: var(--uv-color-ink);
+    font-weight: 500;
+  }
+}
+
+.uv-eyebrow {
+  margin: 0;
+  color: var(--uv-color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.uv-lede {
+  max-width: 60ch;
+  color: var(--uv-color-muted);
+  line-height: 1.65;
+}
+
+.uv-grid {
+  display: grid;
+  gap: var(--uv-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.uv-card {
+  border-radius: var(--uv-radius-lg) !important;
+  background:
+    radial-gradient(ellipse 65% 55% at 100% 100%, var(--uv-color-meadow-soft) 0%, transparent 70%),
+    var(--uv-color-surface-strong) !important;
+  box-shadow: var(--uv-shadow-1);
+  border: 1px solid var(--uv-color-line);
+}
+
+.uv-card-content {
+  display: grid;
+  gap: var(--uv-space-3);
+}
+
+.uv-auth-card {
+  max-width: 460px;
+}
+
+.uv-form {
+  display: grid;
+  gap: var(--uv-space-4);
+}
+
+.uv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uv-space-3);
+}
+
+.uv-error {
+  margin: 0;
+  color: #b42318;
+  font-weight: 600;
+}
+
+.uv-snack {
+  --mdc-snackbar-container-shape: 10px;
+  font-weight: 500;
+}
+
+.uv-snack-success {
+  --mdc-snackbar-container-color: #0f5132;
+  --mdc-snackbar-supporting-text-color: #eaf7ef;
+  --mat-snack-bar-button-color: #b9f1cf;
+}
+
+.uv-snack-error {
+  --mdc-snackbar-container-color: #7f1d1d;
+  --mdc-snackbar-supporting-text-color: #fdecec;
+  --mat-snack-bar-button-color: #fecaca;
+}
+
+.uv-snack-info {
+  --mdc-snackbar-container-color: #1e3a8a;
+  --mdc-snackbar-supporting-text-color: #eaf0ff;
+  --mat-snack-bar-button-color: #bfd3ff;
+}

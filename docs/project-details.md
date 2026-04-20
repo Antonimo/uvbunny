@@ -76,20 +76,16 @@ Retroactive recalculation is a key reason for modeling the system with event sou
 
 ## Event Sourcing Direction
 
-The project should model happiness changes as a stream of domain events. Possible event examples:
+Happiness is modelled as a per-bunny stream of past-tense domain events
+(`BunnyFed`, `BunniesPlayed`, `BunnyPetted`, `ScoringConfigUpdated`, etc.).
+Each bunny is its own aggregate — events, commands, and projections all
+live under `bunnies/{bunnyId}/`. Projections are derived by a pure reducer,
+never mutated in place. A commands collection records how the system
+reacted to each event, for per-bunny audit visibility.
 
-- `bunny-created`
-- `bunny-ate-lettuce`
-- `bunny-ate-carrot`
-- `bunny-played`
-- `config-updated`
-
-From these events, the app can derive:
-
-- Current happiness per bunny
-- Overall average happiness
-- Historical event timeline
-- Updated scores after configuration changes
+See [event-sourcing-architecture.md](./event-sourcing-architecture.md) for
+the full design: Firestore layout, reducer flow, dispatch registry, and
+how config changes fan out per bunny.
 
 ## Learning Objectives
 

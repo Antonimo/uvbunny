@@ -19,8 +19,6 @@ lerna-debug.log*
 
 # Node / package managers
 node_modules/
-web/node_modules/
-functions/node_modules/
 .npm/
 .pnpm-store/
 .yarn/
@@ -35,18 +33,20 @@ coverage/
 .cache/
 .sass-cache/
 .eslintcache
+.nx/
 *.tsbuildinfo
-web/dist/
-web/out-tsc/
-web/.angular/
-web/coverage/
-functions/dist/
-functions/lib/
+apps/web/dist/
+apps/web/out-tsc/
+apps/web/.angular/
+apps/web/coverage/
+apps/functions/dist/
+apps/functions/lib/
 
 # Firebase local / emulator artifacts
 firebase-debug.log
 firebase-debug.*.log
 .firebase/
+.emulator-data/
 
 # Editors / IDEs
 .idea/

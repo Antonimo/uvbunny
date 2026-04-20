@@ -1,0 +1,9 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@uvbunny/domain": ["libs/domain/src/index.ts"]
+    }
+  }
+}

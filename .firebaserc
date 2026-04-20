@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "uvbunny-f0974"
+    "default": "uvbunny-f0974",
+    "prod": "uvbunny-f0974",
+    "staging": "uvbunny-staging"
   }
 }

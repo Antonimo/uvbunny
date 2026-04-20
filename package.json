@@ -1,0 +1,35 @@
+{
+  "name": "uvbunny",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "nx": "nx",
+    "build": "npm run build --workspaces --if-present",
+    "build:web": "npm --workspace apps/web run build",
+    "build:web:staging": "npm --workspace apps/web run build -- --configuration staging",
+    "build:web:prod": "npm --workspace apps/web run build -- --configuration production",
+    "build:functions": "npm --workspace apps/functions run build",
+    "typecheck:functions": "npm --workspace apps/functions run typecheck",
+    "serve:web": "npm --workspace apps/web run start",
+    "watch:functions": "npm --workspace apps/functions run build:watch",
+    "emulators": "firebase emulators:start --project demo-uvbunny --import=./.emulator-data --export-on-exit=./.emulator-data",
+    "seed:config": "npm --workspace apps/functions run seed:config",
+    "seed:bunnies": "npm --workspace apps/functions run seed:bunnies",
+    "format": "prettier --write \"apps/**/*.{ts,js,html,scss,json}\" \"libs/**/*.{ts,json}\" \"*.{json,md}\" \"docs/**/*.md\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,js,html,scss,json}\" \"libs/**/*.{ts,json}\" \"*.{json,md}\" \"docs/**/*.md\"",
+    "lint:functions": "npm --workspace apps/functions run lint"
+  },
+  "devDependencies": {
+    "eslint-config-prettier": "^9.1.0",
+    "nx": "^20.3.0",
+    "prettier": "^3.3.0",
+    "typescript": "~5.9.2"
+  },
+  "engines": {
+    "node": "22"
+  }
+}
