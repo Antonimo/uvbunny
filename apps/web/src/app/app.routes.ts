@@ -4,6 +4,7 @@ import { authGuard, guestGuard } from './auth/auth-guards';
 export const routes: Routes = [
   {
     path: '',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/dashboard/dashboard-page').then((m) => m.DashboardPage),
   },
   {
@@ -28,6 +29,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/configuration/configuration-page').then((m) => m.ConfigurationPage),
+  },
+  {
+    path: 'welcome',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/auth/welcome-page').then((m) => m.WelcomePage),
   },
   {
     path: 'login',

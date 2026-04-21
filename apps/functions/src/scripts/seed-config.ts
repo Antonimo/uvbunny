@@ -36,9 +36,7 @@ async function main(): Promise<void> {
   const targetEmulator = target === 'emulator';
 
   if (!targetEmulator && !(target in PROJECT_IDS)) {
-    throw new Error(
-      `Unknown SEED_TARGET="${target}". Use one of: emulator, staging, prod.`,
-    );
+    throw new Error(`Unknown SEED_TARGET="${target}". Use one of: emulator, staging, prod.`);
   }
 
   if (targetEmulator && !process.env.FIRESTORE_EMULATOR_HOST) {
@@ -54,9 +52,7 @@ async function main(): Promise<void> {
   const existing = await ref.get();
 
   if (existing.exists && !force) {
-    console.log(
-      `system/config already exists (${target}). Pass --force to overwrite.`,
-    );
+    console.log(`system/config already exists (${target}). Pass --force to overwrite.`);
     return;
   }
 

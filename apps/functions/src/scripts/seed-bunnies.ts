@@ -31,9 +31,7 @@ async function main(): Promise<void> {
   const targetEmulator = target === 'emulator';
 
   if (!targetEmulator && !(target in PROJECT_IDS)) {
-    throw new Error(
-      `Unknown SEED_TARGET="${target}". Use one of: emulator, staging, prod.`,
-    );
+    throw new Error(`Unknown SEED_TARGET="${target}". Use one of: emulator, staging, prod.`);
   }
 
   if (targetEmulator && !process.env.FIRESTORE_EMULATOR_HOST) {

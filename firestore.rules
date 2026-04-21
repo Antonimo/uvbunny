@@ -43,11 +43,12 @@ service cloud.firestore {
       allow read: if isSignedIn();
     }
 
-    // System-wide config — clients read; edits go through the
-    // updateScoringConfig callable, which writes via admin SDK.
+    // System-wide config — signed-in clients edit directly. The
+    // scoringConfigUpdated trigger observes the write and appends the
+    // ScoringConfigUpdated event that drives fan-out.
     match /system/config {
       allow read: if isSignedIn();
-      allow write: if false;
+      allow write: if isSignedIn();
     }
 
     match /system/config/events/{eventId} {

@@ -103,7 +103,7 @@ type SimpleEventType = (typeof SIMPLE_EVENT_TYPES)[number];
           </mat-card>
         }
         @case ('loaded') {
-          <form class="uv-form" [formGroup]="form" (ngSubmit)="submit()">
+          <form class="uv-form config-form" [formGroup]="form" (ngSubmit)="submit()">
             <mat-card appearance="outlined" class="uv-card">
               <mat-card-content class="uv-card-content" [formGroupName]="'BunnyFed'">
                 <div class="panel-heading">
@@ -168,7 +168,7 @@ type SimpleEventType = (typeof SIMPLE_EVENT_TYPES)[number];
                         type="button"
                         aria-label="Remove food"
                         [disabled]="submitting()"
-                        (click)="foods.removeAt(i)"
+                        (click)="removeFood(i)"
                       >
                         <mat-icon>delete</mat-icon>
                       </button>
@@ -250,22 +250,27 @@ type SimpleEventType = (typeof SIMPLE_EVENT_TYPES)[number];
               </mat-card-content>
             </mat-card>
 
-            <mat-card appearance="outlined" class="uv-card">
-              <mat-card-content class="uv-card-content">
-                <div class="uv-actions">
-                  <button
-                    mat-flat-button
-                    type="submit"
-                    [disabled]="form.invalid || submitting() || !form.dirty"
-                  >
-                    {{ submitting() ? 'Saving…' : 'Save scoring rules' }}
-                  </button>
-                  @if (form.dirty && !submitting()) {
-                    <span class="uv-muted">Unsaved changes</span>
+            @if (form.dirty || submitting()) {
+              <div class="action-bar">
+                <div class="action-bar-status">
+                  @if (submitting()) {
+                    <mat-icon class="status-icon">sync</mat-icon>
+                    <span class="status-text">Saving…</span>
+                  } @else {
+                    <mat-icon class="status-icon">edit</mat-icon>
+                    <span class="status-text">You have unsaved changes</span>
                   }
                 </div>
-              </mat-card-content>
-            </mat-card>
+                <button
+                  mat-flat-button
+                  type="submit"
+                  color="primary"
+                  [disabled]="form.invalid || submitting()"
+                >
+                  {{ submitting() ? 'Saving…' : 'Save scoring rules' }}
+                </button>
+              </div>
+            }
           </form>
         }
       }
@@ -340,14 +345,61 @@ type SimpleEventType = (typeof SIMPLE_EVENT_TYPES)[number];
         font-size: 1.25rem;
       }
 
-      .uv-actions {
-        display: flex;
-        gap: var(--uv-space-3);
-        align-items: center;
-      }
-
       .uv-muted {
         color: var(--uv-color-muted);
+      }
+
+      .config-form {
+        padding-bottom: 6rem;
+      }
+
+      .action-bar {
+        position: fixed;
+        left: 50%;
+        bottom: var(--uv-space-4);
+        transform: translateX(-50%);
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: var(--uv-space-3);
+        padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+        background: #fff;
+        border: 1px solid var(--uv-color-accent-strong, #1463ff);
+        border-radius: 999px;
+        box-shadow: 0 12px 28px rgba(20, 99, 255, 0.18);
+        max-width: calc(100vw - 2rem);
+        animation: action-bar-in 180ms ease-out;
+      }
+
+      @keyframes action-bar-in {
+        from {
+          opacity: 0;
+          transform: translate(-50%, 12px);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+      }
+
+      .action-bar-status {
+        display: flex;
+        align-items: center;
+        gap: var(--uv-space-2);
+      }
+
+      .status-icon {
+        color: var(--uv-color-accent-strong, #1463ff);
+      }
+
+      .status-text {
+        font-weight: 500;
+      }
+
+      @media (max-width: 560px) {
+        .status-text {
+          display: none;
+        }
       }
 
       @media (max-width: 720px) {
@@ -405,6 +457,11 @@ export class ConfigurationPage {
 
   protected addFood(): void {
     this.foods.push(buildFoodGroup({ key: '', label: '', visual: '', points: 0 }));
+    this.foods.markAsDirty();
+  }
+
+  protected removeFood(index: number): void {
+    this.foods.removeAt(index);
     this.foods.markAsDirty();
   }
 

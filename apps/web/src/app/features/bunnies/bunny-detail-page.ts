@@ -76,7 +76,7 @@ const DEFAULT_ICON: Record<BunnyEvent['type'], string> = {
       <section class="uv-page-header detail-header">
         <nav class="uv-breadcrumbs" aria-label="Breadcrumb">
           <ol>
-            <li><a routerLink="/">Main</a></li>
+            <li><a routerLink="/bunnies">Bunnies</a></li>
             <li aria-current="page">{{ bunny()?.name ?? 'Unknown bunny' }}</li>
           </ol>
         </nav>

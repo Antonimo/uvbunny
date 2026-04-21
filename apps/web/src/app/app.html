@@ -4,19 +4,21 @@
     <span class="brand-name">UVbunny</span>
   </a>
 
-  <nav class="shell-nav">
-    <a
-      mat-button
-      routerLink="/"
-      routerLinkActive="is-active"
-      [routerLinkActiveOptions]="{ exact: true }"
-    >
-      Dashboard
-    </a>
-    <a mat-button routerLink="/bunnies" routerLinkActive="is-active">Bunnies</a>
-    <a mat-button routerLink="/simulation" routerLinkActive="is-active">Simulation</a>
-    <a mat-button routerLink="/configuration" routerLinkActive="is-active">Configuration</a>
-  </nav>
+  @if (authStore.isAuthenticated()) {
+    <nav class="shell-nav">
+      <a
+        mat-button
+        routerLink="/"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Dashboard
+      </a>
+      <a mat-button routerLink="/bunnies" routerLinkActive="is-active">Bunnies</a>
+      <a mat-button routerLink="/simulation" routerLinkActive="is-active">Simulation</a>
+      <a mat-button routerLink="/configuration" routerLinkActive="is-active">Configuration</a>
+    </nav>
+  }
 
   <div class="session-panel">
     @if (authStore.isAuthenticated()) {
